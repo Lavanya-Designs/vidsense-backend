@@ -1,0 +1,3 @@
+{"sessionId":"7e489d","location":"index.html:isCapacitor","message":"Capacitor detection v2","data":{"isCapacitor":false,"isNativePlatform":false,"needsAbsoluteApiBase":false,"protocol":"http:","host":"127.0.0.1:8001"},"timestamp":1775322108809,"runId":"post-fix","hypothesisId":"H-C"}
+{"sessionId":"7e489d","location":"index.html:startAnalyze:healthCheck","message":"About to fetch health","data":{"apiBase":"","isCapacitor":false,"storedUrl":null},"timestamp":1775322196914,"hypothesisId":"H-A,H-C"}
+{"sessionId":"7e489d","location":"index.html:startAnalyze:healthResult","message":"Health check result","data":{"ok":true,"status":200,"apiBase":""},"timestamp":1775322196989,"hypothesisId":"H-C"}

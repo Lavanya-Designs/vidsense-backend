@@ -1,0 +1,2164 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0E0A04">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="/manifest.json">
+  <title>VidSense</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C8922A;
+    --gold-light: #E8B84B;
+    --gold-glow: #F5CC6A;
+    --gold-pale: #F0D99A;
+    --cream: #FAF3E0;
+    --cream-dim: #EDE0C4;
+    --dark: #0E0A04;
+    --dark-2: #18110A;
+    --dark-3: #221A0E;
+    --dark-4: #2E2214;
+    --dark-card: #1C1408;
+    --text-main: #F5EDD8;
+    --text-muted: #A08060;
+    --text-dim: #7A6040;
+    --red: #E84040;
+    --blue-card: #1A2460;
+    --green-card: #0E3020;
+    --purple-card: #2A1460;
+    --shadow-gold: 0 0 40px rgba(200,146,42,0.25);
+    --shadow-card: 0 8px 32px rgba(0,0,0,0.5);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px;
+    gap: 48px;
+    background-image:
+      radial-gradient(ellipse 600px 300px at 50% 0%, rgba(200,146,42,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 400px 400px at 80% 80%, rgba(200,146,42,0.04) 0%, transparent 60%);
+  }
+
+  /* ── PHONE SHELL ── */
+  .phone {
+    width: 390px;
+    min-height: 780px;
+    background: var(--dark-2);
+    border-radius: 44px;
+    overflow: hidden;
+    position: relative;
+    box-shadow:
+      0 0 0 1px rgba(200,146,42,0.18),
+      0 0 60px rgba(200,146,42,0.10),
+      0 40px 80px rgba(0,0,0,0.7);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .screen-label {
+    text-align: center;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 12px;
+  }
+
+  /* ────────────────────────────
+     SCREEN 1 — SPLASH / LOGIN
+  ──────────────────────────── */
+  .s1 {
+    padding: 0;
+    min-height: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    overflow: hidden;
+  }
+
+  .s1-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 340px 340px at 50% 30%, rgba(200,146,42,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 200px 200px at 50% 28%, rgba(232,184,75,0.10) 0%, transparent 50%),
+      linear-gradient(180deg, #0E0A04 0%, #18110A 100%);
+  }
+
+  /* Star particles */
+  .s1-stars {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(232,184,75,0.6);
+    animation: twinkle 3s ease-in-out infinite;
+  }
+
+  @keyframes twinkle {
+    0%,100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.4); }
+  }
+
+  .s1-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 32px 32px;
+    width: 100%;
+    gap: 0;
+  }
+
+  /* Logo mark */
+  .logo-mark {
+    width: 80px; height: 80px;
+    position: relative;
+    margin-bottom: 16px;
+    animation: logoPulse 4s ease-in-out infinite;
+  }
+  @keyframes logoPulse {
+    0%,100% { filter: drop-shadow(0 0 20px rgba(200,146,42,0.5)); }
+    50% { filter: drop-shadow(0 0 36px rgba(232,184,75,0.8)); }
+  }
+
+  .logo-mark svg {
+    width: 100%; height: 100%;
+  }
+
+  .brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 46px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, #F5CC6A 0%, #C8922A 50%, #E8B84B 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+
+  .brand-tagline {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+  }
+
+  /* Input */
+  .input-wrap {
+    width: 100%;
+    position: relative;
+    margin-bottom: 16px;
+  }
+
+  .input-wrap input {
+    width: 100%;
+    background: rgba(250,243,224,0.07);
+    border: 1px solid rgba(200,146,42,0.25);
+    border-radius: 16px;
+    padding: 18px 20px 18px 52px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--cream);
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    backdrop-filter: blur(12px);
+  }
+
+  .input-wrap input::placeholder { color: var(--text-dim); }
+
+  .input-wrap input:focus {
+    border-color: rgba(200,146,42,0.6);
+    box-shadow: 0 0 0 3px rgba(200,146,42,0.10), inset 0 0 20px rgba(200,146,42,0.04);
+  }
+
+  .input-icon {
+    position: absolute;
+    left: 18px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold);
+    opacity: 0.6;
+  }
+
+  /* CTA Button */
+  .btn-primary {
+    width: 100%;
+    padding: 17px 20px;
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #E8A520 0%, #C8761A 50%, #B86010 100%);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 24px rgba(200,118,26,0.45), inset 0 1px 0 rgba(255,255,255,0.15);
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+    border-radius: inherit;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(200,118,26,0.55), inset 0 1px 0 rgba(255,255,255,0.15);
+  }
+
+  .s1-footer {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: 24px;
+    letter-spacing: 0.5px;
+  }
+
+  /* Decorative line */
+  .deco-line {
+    width: 40px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 12px auto;
+    opacity: 0.5;
+  }
+
+  /* ────────────────────────────
+     SCREEN 2 — HOME / ANALYZE
+  ──────────────────────────── */
+  .s2 {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--dark-2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .s2-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 300px 200px at 70% 0%, rgba(200,146,42,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .s2-header {
+    padding: 56px 24px 20px;
+  }
+
+  .s2-greeting {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 4px;
+  }
+
+  .s2-greeting span { color: var(--gold-light); }
+
+  .wave { display: inline-block; animation: wave 2s ease-in-out infinite; transform-origin: 70% 70%; }
+  @keyframes wave { 0%,100%{transform:rotate(0deg)} 25%{transform:rotate(20deg)} 75%{transform:rotate(-5deg)} }
+
+  .s2-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  /* URL Card */
+  .url-card {
+    margin: 0 16px 14px;
+    background: rgba(250,243,224,0.04);
+    border: 1px solid rgba(200,146,42,0.22);
+    border-radius: 18px;
+    padding: 16px;
+    backdrop-filter: blur(12px);
+    position: relative;
+    z-index: 1;
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+
+  .url-card:focus-within {
+    border-color: rgba(200,146,42,0.55);
+    box-shadow: 0 0 0 3px rgba(200,146,42,0.10), 0 4px 24px rgba(200,146,42,0.12);
+  }
+
+  .url-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .url-label::before {
+    content: '';
+    display: inline-block;
+    width: 14px; height: 1px;
+    background: var(--gold);
+    opacity: 0.5;
+  }
+
+  .url-input-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(200,146,42,0.07);
+    border: 1.5px solid rgba(200,146,42,0.18);
+    border-radius: 12px;
+    padding: 11px 12px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .url-input-row:focus-within {
+    border-color: rgba(200,146,42,0.55);
+    background: rgba(200,146,42,0.11);
+  }
+
+  .yt-dot {
+    width: 22px; height: 22px;
+    background: var(--red);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .url-text {
+    font-size: 13px;
+    color: var(--text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+  }
+
+  .url-text-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--cream);
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    min-width: 0;
+    caret-color: var(--gold-light);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .url-text-input::placeholder { color: var(--text-muted); opacity: 0.7; }
+
+  .paste-btn {
+    flex-shrink: 0;
+    background: rgba(200,146,42,0.15);
+    border: 1px solid rgba(200,146,42,0.30);
+    border-radius: 8px;
+    color: var(--gold-light);
+    font-size: 11px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    padding: 5px 10px;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.15s;
+  }
+  .paste-btn:active { background: rgba(200,146,42,0.30); }
+
+  /* Category Section */
+  .cat-section {
+    padding: 0 16px 16px;
+    flex: 1;
+    position: relative; z-index: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gold-light);
+    margin-bottom: 8px;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(200,146,42,0.3), transparent);
+  }
+
+  .cat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex: 1;
+  }
+
+  .cat-card {
+    border-radius: 16px;
+    padding: 14px 14px 12px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.15s, box-shadow 0.15s;
+    min-height: 92px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    border: 1px solid transparent;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .cat-card:active { transform: scale(0.97); }
+
+  .cat-card.orange {
+    background: linear-gradient(145deg, #3D2000 0%, #5A2E00 60%, #7A4010 100%);
+    border-color: rgba(200,146,42,0.35);
+  }
+
+  .cat-card.blue {
+    background: linear-gradient(145deg, #08102A 0%, #121E44 60%, #1A2860 100%);
+    border-color: rgba(60,100,220,0.25);
+  }
+
+  .cat-card.green {
+    background: linear-gradient(145deg, #041A0E 0%, #0A2A18 60%, #0E3820 100%);
+    border-color: rgba(40,180,100,0.20);
+  }
+
+  .cat-card.purple {
+    background: linear-gradient(145deg, #140828 0%, #200E3C 60%, #2C1450 100%);
+    border-color: rgba(140,60,220,0.25);
+  }
+
+  .cat-card.selected::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    box-shadow: inset 0 0 0 2px var(--gold-light);
+    pointer-events: none;
+  }
+
+  .cat-check {
+    position: absolute;
+    top: 10px; right: 10px;
+    width: 20px; height: 20px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .cat-icon {
+    font-size: 20px;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .cat-name {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 1px;
+    line-height: 1.2;
+  }
+
+  .cat-desc {
+    font-size: 9px;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  /* ────────────────────────────
+     SCREEN 3 — LANGUAGE
+  ──────────────────────────── */
+  .s3 {
+    min-height: 700px;
+    background: var(--dark-2);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .s3-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 280px 200px at 50% 100%, rgba(200,146,42,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .screen-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 44px 24px 20px;
+    position: relative; z-index: 1;
+  }
+
+  .back-btn {
+    width: 38px; height: 38px;
+    background: rgba(200,146,42,0.10);
+    border: 1px solid rgba(200,146,42,0.20);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .back-btn:hover { background: rgba(200,146,42,0.18); }
+
+  .screen-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gold-light);
+  }
+
+  .spacer-38 { width: 38px; }
+
+  .s3-sub {
+    font-size: 12px;
+    color: var(--text-dim);
+    text-align: center;
+    padding: 0 32px 28px;
+    letter-spacing: 0.3px;
+    position: relative; z-index: 1;
+  }
+
+  .lang-list {
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative; z-index: 1;
+  }
+
+  .lang-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    background: rgba(250,243,224,0.04);
+    border: 1px solid rgba(200,146,42,0.14);
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .lang-item:hover {
+    background: rgba(200,146,42,0.07);
+    border-color: rgba(200,146,42,0.30);
+  }
+
+  .lang-item.active {
+    background: rgba(200,146,42,0.10);
+    border-color: rgba(200,146,42,0.45);
+    box-shadow: 0 0 20px rgba(200,146,42,0.10);
+  }
+
+  .lang-flag {
+    width: 38px; height: 38px;
+    background: rgba(200,146,42,0.12);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+    border: 1px solid rgba(200,146,42,0.20);
+  }
+
+  .lang-info { flex: 1; }
+
+  .lang-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 2px;
+  }
+
+  .lang-native {
+    font-size: 12px;
+    color: var(--gold);
+    opacity: 0.7;
+  }
+
+  .lang-radio {
+    width: 22px; height: 22px;
+    border: 2px solid rgba(200,146,42,0.30);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .lang-item.active .lang-radio {
+    border-color: var(--gold);
+    background: var(--gold);
+  }
+
+  .lang-item.active .lang-radio::after {
+    content: '';
+    width: 8px; height: 8px;
+    background: white;
+    border-radius: 50%;
+  }
+
+  .s3-btn-wrap {
+    padding: 28px 20px 32px;
+    margin-top: auto;
+    position: relative; z-index: 1;
+  }
+
+  /* ────────────────────────────
+     SCREEN 4 — PROCESSING
+  ──────────────────────────── */
+  .s4 {
+    min-height: 700px;
+    background: var(--dark-2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 76px 24px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .s4-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 400px 400px at 50% 50%, rgba(200,146,42,0.08) 0%, transparent 65%),
+      radial-gradient(ellipse 200px 200px at 50% 50%, rgba(232,184,75,0.05) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  /* Orbiting rings */
+  .orbit-system {
+    position: relative;
+    width: 220px; height: 220px;
+    margin-bottom: 28px;
+  }
+
+  .orbit-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid transparent;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .orbit-ring-1 {
+    width: 180px; height: 180px;
+    border-color: rgba(200,146,42,0.25);
+    animation: orbitSpin1 8s linear infinite;
+  }
+
+  .orbit-ring-2 {
+    width: 220px; height: 220px;
+    border-color: rgba(200,146,42,0.12);
+    animation: orbitSpin2 12s linear infinite reverse;
+  }
+
+  @keyframes orbitSpin1 {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+  @keyframes orbitSpin2 {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+
+  /* Dot on ring */
+  .orbit-ring-1::before {
+    content: '';
+    position: absolute;
+    width: 8px; height: 8px;
+    background: var(--gold-glow);
+    border-radius: 50%;
+    top: -4px; left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 12px var(--gold-glow);
+  }
+
+  .orbit-ring-2::before {
+    content: '';
+    position: absolute;
+    width: 5px; height: 5px;
+    background: var(--gold-light);
+    border-radius: 50%;
+    bottom: -2.5px; right: 30%;
+    box-shadow: 0 0 8px var(--gold-light);
+  }
+
+  /* Central icon */
+  .proc-icon-wrap {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, rgba(200,146,42,0.15) 0%, rgba(200,146,42,0.04) 70%, transparent 100%);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    animation: procPulse 2.5s ease-in-out infinite;
+  }
+
+  @keyframes procPulse {
+    0%,100% { transform: translate(-50%,-50%) scale(1); filter: drop-shadow(0 0 16px rgba(200,146,42,0.4)); }
+    50% { transform: translate(-50%,-50%) scale(1.06); filter: drop-shadow(0 0 28px rgba(232,184,75,0.7)); }
+  }
+
+  .proc-icon-svg {
+    width: 72px; height: 72px;
+  }
+
+  /* Progress arc */
+  .progress-arc {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 160px; height: 160px;
+  }
+
+  .progress-arc circle {
+    fill: none;
+    stroke: rgba(200,146,42,0.12);
+    stroke-width: 3;
+  }
+
+  .progress-arc .arc-fill {
+    stroke: var(--gold-light);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 440;
+    stroke-dashoffset: 110;
+    animation: arcProgress 2.5s ease-in-out infinite;
+    filter: drop-shadow(0 0 6px rgba(232,184,75,0.8));
+  }
+
+  @keyframes arcProgress {
+    0% { stroke-dashoffset: 440; }
+    70% { stroke-dashoffset: 50; }
+    100% { stroke-dashoffset: 440; }
+  }
+
+  .proc-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--cream);
+    margin: 0 0 22px;
+    text-align: center;
+    width: 100%;
+    max-width: 280px;
+    line-height: 1.15;
+  }
+
+  .proc-sub {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 48px;
+    text-align: center;
+  }
+
+  /* Animated dots */
+  .proc-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 260px;
+    margin: 0 0 48px;
+    align-items: center;
+  }
+
+  .proc-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    opacity: 0.3;
+    transition: opacity 0.4s;
+    font-size: 13px;
+    color: var(--text-muted);
+    width: 100%;
+    justify-content: center;
+  }
+
+  .proc-step.active { opacity: 1; color: var(--cream); }
+
+  .proc-step-dot {
+    width: 8px; height: 8px;
+    background: var(--text-dim);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .proc-step.active .proc-step-dot {
+    background: var(--gold-light);
+    box-shadow: 0 0 8px rgba(232,184,75,0.6);
+    animation: dotBlink 1s ease-in-out infinite;
+  }
+
+  @keyframes dotBlink {
+    0%,100% { opacity: 1; } 50% { opacity: 0.4; }
+  }
+
+  .cancel-btn {
+    font-size: 13px;
+    color: var(--text-dim);
+    cursor: pointer;
+    display: flex; align-items: center; gap: 6px;
+    padding: 8px 16px;
+    border: 1px solid rgba(200,146,42,0.12);
+    border-radius: 10px;
+    transition: all 0.2s;
+    background: none;
+  }
+
+  .cancel-btn:hover {
+    color: var(--text-muted);
+    border-color: rgba(200,146,42,0.25);
+    background: rgba(200,146,42,0.05);
+  }
+
+  /* ────────────────────────────
+     SCREEN 5 — RESULTS
+  ──────────────────────────── */
+  .s5 {
+    min-height: 900px;
+    background: linear-gradient(180deg, #1a120b 0%, #140d07 100%);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: visible;
+  }
+
+  .s5-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 280px 190px at 50% 0%, rgba(232,184,75,0.14) 0%, transparent 62%),
+      radial-gradient(ellipse 380px 300px at 20% 100%, rgba(200,146,42,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .s5-topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 44px 24px 16px;
+    position: relative; z-index: 1;
+  }
+
+  .s5-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #F5CC6A, #C8922A);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .home-icon {
+    width: 38px; height: 38px;
+    background: rgba(200,146,42,0.10);
+    border: 1px solid rgba(200,146,42,0.20);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  .video-title-bar {
+    padding: 0 24px 20px;
+    position: relative; z-index: 1;
+  }
+
+  .video-title-text {
+    font-size: 12px;
+    color: var(--text-dim);
+    letter-spacing: 0.3px;
+    font-style: italic;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  .video-title-text::before {
+    content: '';
+    width: 3px; height: 14px;
+    background: var(--gold);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .result-cards {
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: relative; z-index: 1;
+  }
+  #cooking-cards,
+  #non-cooking-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+  }
+
+  .result-card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.03));
+    border: 1px solid rgba(232,184,75,0.24);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+  }
+
+  .card-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 18px;
+    border-bottom: 1px solid rgba(232,184,75,0.14);
+    background: rgba(232,184,75,0.08);
+    cursor: pointer;
+  }
+
+  .card-header-left {
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .card-icon { font-size: 18px; }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--cream);
+  }
+
+  .card-chevron {
+    color: var(--gold);
+    font-size: 12px;
+    opacity: 0.7;
+  }
+
+  .card-body {
+    padding: 16px 18px;
+  }
+
+  .summary-text {
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: #e7d8b9;
+    font-weight: 400;
+  }
+
+  .summary-text strong {
+    color: var(--cream);
+    font-weight: 500;
+  }
+
+  /* Ingredients list */
+  .ingredients-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ingr-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    background: rgba(232,184,75,0.06);
+    border-radius: 10px;
+    border: 1px solid rgba(232,184,75,0.14);
+  }
+
+  .ingr-name {
+    font-size: 13px;
+    color: #e6d2ac;
+    font-weight: 400;
+    white-space: normal;
+    word-break: break-word;
+    line-height: 1.45;
+  }
+  .ingr-badge {
+    background: rgba(200,146,42,0.18);
+    color: var(--gold-light);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.3px;
+    border: 1px solid rgba(200,146,42,0.20);
+  }
+
+  /* ── SHARED BUTTON ── */
+  .btn-wrap { padding: 0 20px; }
+
+  /* Divider label */
+  .screen-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0;
+    padding: 0 8px;
+  }
+  .screen-divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(200,146,42,0.15), transparent);
+  }
+
+  /* ── BOTTOM PADDING ── */
+  .pb-safe { padding-bottom: 36px; }
+  .hidden { display: none !important; }
+
+  /* PC server URL modal (Capacitor — 127.0.0.1 is wrong on phone) */
+  .server-url-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(0,0,0,0.72);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .server-url-dialog {
+    width: 100%;
+    max-width: 360px;
+    background: linear-gradient(180deg, #1c140c 0%, #120d08 100%);
+    border: 1px solid rgba(200,146,42,0.35);
+    border-radius: 20px;
+    padding: 22px 20px 20px;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.55);
+  }
+  .server-url-dialog h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    color: var(--cream);
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  .server-url-dialog .server-url-banner {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--gold-light);
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    background: rgba(200,146,42,0.12);
+    border-radius: 10px;
+    border: 1px solid rgba(200,146,42,0.25);
+  }
+  .server-url-dialog .server-url-why {
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+  .server-url-dialog .server-url-why strong { color: var(--gold-light); }
+  .server-url-dialog .server-url-hint {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  .server-url-dialog label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+  }
+  .server-url-dialog input[type="url"],
+  .server-url-dialog input[type="text"] {
+    width: 100%;
+    box-sizing: border-box;
+    background: rgba(200,146,42,0.08);
+    border: 1px solid rgba(200,146,42,0.28);
+    border-radius: 12px;
+    padding: 14px 14px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--cream);
+    outline: none;
+    margin-bottom: 10px;
+  }
+  .server-url-dialog input:focus {
+    border-color: rgba(200,146,42,0.55);
+    box-shadow: 0 0 0 2px rgba(200,146,42,0.12);
+  }
+  .server-url-err {
+    font-size: 12px;
+    color: #ff8a8a;
+    margin-bottom: 12px;
+    line-height: 1.4;
+  }
+  .server-url-dialog .btn-primary { margin-top: 4px; }
+
+  /* Keyboard fix for mobile */
+  html {
+    height: 100%;
+  }
+
+  body {
+    height: 100%;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .s1-content {
+    padding-bottom: 320px; /* pushes content above keyboard */
+  }
+
+  input:focus {
+    outline: none;
+  }
+
+  .screen-label { display: none; }
+  body { padding: 0; gap: 0; justify-content: center; }
+  .phone {
+    display: none;
+    height: 100vh;
+    border-radius: 0;
+  }
+  .phone.active {
+    display: flex;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .phone.active::-webkit-scrollbar { width: 0; height: 0; display: none; }
+  .phone.active > div { height: auto; min-height: 100%; overflow: visible; }
+  .phone.active > div::-webkit-scrollbar { display: none; }
+</style>
+</head>
+<body>
+
+<div id="server-url-overlay" class="server-url-overlay hidden" aria-hidden="true" role="dialog" aria-labelledby="server-url-title">
+  <div class="server-url-dialog">
+    <h3 id="server-url-title">Connect to your PC</h3>
+    <p id="server-url-banner" class="server-url-banner hidden"></p>
+    <p class="server-url-why">The app on your phone must talk to VidSense running on your computer. <strong>127.0.0.1</strong> and <strong>localhost</strong> mean “this phone” — they will not reach your PC.</p>
+    <p class="server-url-hint">On your PC: open Command Prompt, run <strong>ipconfig</strong>, find <strong>IPv4 Address</strong> (e.g. 192.168.0.15). Phone and PC must be on the same Wi‑Fi. Example: <strong>http://192.168.0.15:8001</strong></p>
+    <label for="server-url-modal-input">Server URL</label>
+    <input type="text" id="server-url-modal-input" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="http://192.168.0.15:8001" />
+    <p id="server-url-modal-err" class="server-url-err hidden"></p>
+    <button type="button" id="server-url-save-btn" class="btn-primary">Save</button>
+  </div>
+</div>
+
+<!-- ──────── SCREEN 1: LOGIN ──────── -->
+<p class="screen-label">Screen 01 — Onboarding</p>
+<div class="phone">
+  <div class="s1">
+    <div class="s1-bg"></div>
+
+    <!-- Particle stars -->
+    <div class="s1-stars" id="stars"></div>
+
+    <div class="s1-content">
+      <!-- Logo -->
+      <div class="logo-mark">
+        <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="96" y2="96" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F5CC6A"/>
+              <stop offset="50%" stop-color="#C8922A"/>
+              <stop offset="100%" stop-color="#8A5010"/>
+            </linearGradient>
+            <linearGradient id="logoGrad2" x1="0" y1="0" x2="96" y2="96" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2A1A06"/>
+              <stop offset="100%" stop-color="#0E0804"/>
+            </linearGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="3" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <!-- Outer glow ring -->
+          <circle cx="48" cy="48" r="46" fill="none" stroke="url(#logoGrad)" stroke-width="0.5" opacity="0.4"/>
+          <!-- Background shape -->
+          <rect x="12" y="12" width="72" height="72" rx="20" fill="url(#logoGrad2)"/>
+          <!-- Gold border -->
+          <rect x="12" y="12" width="72" height="72" rx="20" fill="none" stroke="url(#logoGrad)" stroke-width="1.5"/>
+          <!-- VS text -->
+          <text x="48" y="58" text-anchor="middle" font-family="Playfair Display, serif" font-size="28" font-weight="900" fill="url(#logoGrad)" filter="url(#glow)">VS</text>
+          <!-- Decorative corner marks -->
+          <line x1="16" y1="28" x2="20" y2="28" stroke="#C8922A" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+          <line x1="28" y1="16" x2="28" y2="20" stroke="#C8922A" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+          <line x1="80" y1="28" x2="76" y2="28" stroke="#C8922A" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+          <line x1="68" y1="16" x2="68" y2="20" stroke="#C8922A" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+        </svg>
+      </div>
+
+      <div class="brand-name">VidSense</div>
+      <div class="brand-tagline">Understand Every Video, Instantly</div>
+
+      <div class="deco-line"></div>
+
+      <div class="input-wrap">
+        <span class="input-icon">
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/>
+        </svg>
+        </span>
+        <input id="name-input" type="text" placeholder="Your name"/>
+      </div>
+
+      <button id="start-btn" class="btn-primary" style="margin-top:4px">
+        Begin My Journey &nbsp;→
+      </button>
+
+      <p class="s1-footer">Your personal video intelligence companion</p>
+    </div>
+    </div>
+  </div>
+
+
+<!-- ──────── SCREEN 2: HOME ──────── -->
+<p class="screen-label">Screen 02 — Dashboard</p>
+<div class="phone">
+  <div class="s2">
+    <div class="s2-bg"></div>
+
+      <div class="s2-header">
+      <div class="s2-greeting">Welcome back, <span id="greet-name">Friend</span>! <span class="wave">👋</span></div>
+      <div class="s2-sub">What would you like to understand today?</div>
+      </div>
+
+    <div class="url-card">
+      <div class="url-label">Paste YouTube Link</div>
+      <div class="url-input-row">
+        <div class="yt-dot">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="white"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-2.75 12.14 12.14 0 00-8.07 0A4.83 4.83 0 014 6.69 39 39 0 003 12a39 39 0 001 5.31 4.83 4.83 0 003.77 2.75 12.14 12.14 0 008.07 0 4.83 4.83 0 003.75-2.75A39 39 0 0021 12a39 39 0 00-1.41-5.31z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/></svg>
+        </div>
+        <input id="video-url-input" class="url-text-input" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste YouTube link here..." />
+        <button class="paste-btn" id="paste-btn" type="button">Paste</button>
+      </div>
+        </div>
+
+    <div class="cat-section">
+      <div class="section-title">Video Category</div>
+      <div class="cat-grid">
+
+        <div class="cat-card orange" data-cat="Cooking">
+          <span class="cat-icon">🍳</span>
+          <div class="cat-name">Cooking & Recipe</div>
+          <div class="cat-desc">Food, recipes & techniques</div>
+        </div>
+
+        <div class="cat-card blue" data-cat="Study">
+          <span class="cat-icon">📚</span>
+          <div class="cat-name">Study & Education</div>
+          <div class="cat-desc">Learn anything faster</div>
+        </div>
+
+        <div class="cat-card green" data-cat="Professional">
+          <span class="cat-icon">💼</span>
+          <div class="cat-name">Professional</div>
+          <div class="cat-desc">Business & career insights</div>
+        </div>
+
+        <div class="cat-card purple" data-cat="Others">
+          <span class="cat-icon">✦</span>
+          <div class="cat-name">Others</div>
+          <div class="cat-desc">Everything else</div>
+      </div>
+
+        </div>
+
+      <button id="analyze-btn" class="btn-primary">
+        ✦ &nbsp;Analyze Video
+      </button>
+      </div>
+
+    <div class="pb-safe"></div>
+    </div>
+  </div>
+
+
+<!-- ──────── SCREEN 3: LANGUAGE ──────── -->
+<p class="screen-label">Screen 03 — Language Selection</p>
+<div class="phone">
+  <div class="s3">
+    <div class="s3-bg"></div>
+
+    <div class="screen-topbar">
+      <div class="back-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8922A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </div>
+      <div class="screen-title">Choose Language</div>
+      <div class="spacer-38"></div>
+          </div>
+
+    <div class="s3-sub">Summary will be generated in your chosen language</div>
+
+    <div class="lang-list">
+
+      <div class="lang-item" data-lang="Hindi">
+        <div class="lang-flag">IN</div>
+        <div class="lang-info">
+          <div class="lang-name">Hindi</div>
+          <div class="lang-native">हिन्दी</div>
+        </div>
+        <div class="lang-radio"></div>
+          </div>
+
+      <div class="lang-item" data-lang="Tamil">
+        <div class="lang-flag">IN</div>
+        <div class="lang-info">
+          <div class="lang-name">Tamil</div>
+          <div class="lang-native">தமிழ்</div>
+        </div>
+        <div class="lang-radio"></div>
+          </div>
+
+      <div class="lang-item" data-lang="Telugu">
+        <div class="lang-flag">IN</div>
+        <div class="lang-info">
+          <div class="lang-name">Telugu</div>
+          <div class="lang-native">తెలుగు</div>
+        </div>
+        <div class="lang-radio"></div>
+          </div>
+
+      <div class="lang-item" data-lang="Kannada">
+        <div class="lang-flag">IN</div>
+        <div class="lang-info">
+          <div class="lang-name">Kannada</div>
+          <div class="lang-native">ಕನ್ನಡ</div>
+        </div>
+        <div class="lang-radio"></div>
+      </div>
+
+      <div class="lang-item" data-lang="English">
+        <div class="lang-flag">GB</div>
+        <div class="lang-info">
+          <div class="lang-name">English</div>
+          <div class="lang-native">English</div>
+    </div>
+        <div class="lang-radio"></div>
+  </div>
+
+        </div>
+
+    <div class="s3-btn-wrap">
+      <button id="continue-btn" class="btn-primary">Continue &nbsp;→</button>
+        </div>
+      </div>
+  </div>
+
+
+<!-- ──────── SCREEN 4: PROCESSING ──────── -->
+<p class="screen-label">Screen 04 — Processing</p>
+<div class="phone">
+  <div class="s4">
+    <div class="s4-bg"></div>
+
+    <div class="orbit-system">
+      <!-- Progress arc -->
+      <svg class="progress-arc" viewBox="0 0 160 160">
+        <circle cx="80" cy="80" r="70"/>
+        <circle class="arc-fill" cx="80" cy="80" r="70" transform="rotate(-90 80 80)"/>
+      </svg>
+
+      <!-- Orbit rings -->
+      <div class="orbit-ring orbit-ring-1"></div>
+      <div class="orbit-ring orbit-ring-2"></div>
+
+      <!-- Central icon -->
+      <div class="proc-icon-wrap">
+        <!-- Universal "AI analysis" icon — abstract waveform/lens -->
+        <svg class="proc-icon-svg" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="procGrad" x1="0" y1="0" x2="72" y2="72" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F5CC6A"/>
+              <stop offset="100%" stop-color="#C8762A"/>
+            </linearGradient>
+            <filter id="glow2">
+              <feGaussianBlur stdDeviation="2.5" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <!-- Outer circle -->
+          <circle cx="36" cy="36" r="30" stroke="url(#procGrad)" stroke-width="1.5" opacity="0.4"/>
+          <!-- Play triangle (video) -->
+          <path d="M28 24 L52 36 L28 48 Z" fill="url(#procGrad)" opacity="0.9" filter="url(#glow2)"/>
+          <!-- Scan lines -->
+          <line x1="14" y1="36" x2="22" y2="36" stroke="url(#procGrad)" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+          <line x1="50" y1="36" x2="58" y2="36" stroke="url(#procGrad)" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+          <line x1="36" y1="14" x2="36" y2="22" stroke="url(#procGrad)" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+          <line x1="36" y1="50" x2="36" y2="58" stroke="url(#procGrad)" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+          <!-- Corner marks -->
+          <path d="M18 24 L18 18 L24 18" stroke="url(#procGrad)" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+          <path d="M54 24 L54 18 L48 18" stroke="url(#procGrad)" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+          <path d="M18 48 L18 54 L24 54" stroke="url(#procGrad)" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+          <path d="M54 48 L54 54 L48 54" stroke="url(#procGrad)" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+        </svg>
+          </div>
+              </div>
+
+    <div class="proc-title">Analysing Video</div>
+    <div class="proc-sub" style="display:none"></div>
+
+    <div class="proc-steps">
+      <div class="proc-step">
+        <div class="proc-step-dot"></div>
+        <span>Fetching transcript</span>
+            </div>
+      <div class="proc-step active">
+        <div class="proc-step-dot"></div>
+        <span>Reading transcript...</span>
+      </div>
+      <div class="proc-step">
+        <div class="proc-step-dot"></div>
+        <span>Generating insights</span>
+          </div>
+        </div>
+
+    <button class="cancel-btn">
+      <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      Cancel
+    </button>
+          </div>
+              </div>
+
+
+<!-- ──────── SCREEN 5: RESULTS ──────── -->
+<p class="screen-label">Screen 05 — Results</p>
+<div class="phone">
+  <div class="s5">
+    <div class="s5-bg"></div>
+
+    <div class="s5-topbar">
+      <div class="back-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8922A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </div>
+      <div class="s5-brand">VidSense</div>
+      <div class="home-icon">🏠</div>
+          </div>
+
+    <div class="video-title-bar">
+      <div id="video-title-text" class="video-title-text">Your video summary will appear here...</div>
+        </div>
+
+    <div class="result-cards">
+
+      <div class="result-card">
+        <div class="card-header">
+          <div class="card-header-left">
+            <span class="card-icon">📋</span>
+            <div class="card-title">Summary</div>
+          </div>
+          <span class="card-chevron">▲</span>
+              </div>
+        <div class="card-body">
+          <div id="summary-content" class="summary-text">Summary appears here...</div>
+          </div>
+        </div>
+
+      <div id="cooking-cards">
+        <div class="result-card">
+          <div class="card-header">
+            <div class="card-header-left">
+              <span class="card-icon">⚗️</span>
+              <div class="card-title">Ingredients</div>
+          </div>
+            <span class="card-chevron">▲</span>
+              </div>
+          <div class="card-body"><div class="ingredients-list" id="ingredients-content"></div></div>
+            </div>
+        <div class="result-card">
+          <div class="card-header">
+            <div class="card-header-left">
+              <span class="card-icon">👨‍🍳</span>
+              <div class="card-title">Steps</div>
+          </div>
+            <span class="card-chevron">▲</span>
+        </div>
+          <div class="card-body"><div class="ingredients-list" id="steps-content"></div></div>
+      </div>
+        <div class="result-card">
+          <div class="card-header">
+            <div class="card-header-left">
+              <span class="card-icon">💡</span>
+              <div class="card-title">Tips</div>
+      </div>
+            <span class="card-chevron">▲</span>
+          </div>
+          <div class="card-body"><div class="ingredients-list" id="tips-content"></div></div>
+    </div>
+  </div>
+
+      <div id="non-cooking-cards" class="hidden">
+        <div class="result-card">
+          <div class="card-header">
+            <div class="card-header-left">
+              <span class="card-icon">🎯</span>
+              <div class="card-title">What is this video about</div>
+      </div>
+            <span class="card-chevron">▲</span>
+    </div>
+          <div class="card-body"><div class="ingredients-list" id="about-content"></div></div>
+        </div>
+        <div class="result-card">
+          <div class="card-header">
+            <div class="card-header-left">
+              <span class="card-icon">🌟</span>
+              <div class="card-title">Amazing Facts</div>
+      </div>
+            <span class="card-chevron">▲</span>
+        </div>
+          <div class="card-body"><div class="ingredients-list" id="facts-content"></div></div>
+      </div>
+    </div>
+
+    </div>
+
+    <div class="pb-safe"></div>
+    </div>
+  </div>
+
+
+<script>
+  const $ = (sel) => document.querySelector(sel);
+  const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+  const phones = $$('.phone');
+  let selectedCategory = null;
+  let selectedLanguage = null;
+  let processingTimer = null;
+  let currentAbort = null;
+
+  /* ── Capacitor / mobile detection ── */
+  const isNativePlatform = typeof window.Capacitor !== 'undefined' &&
+    typeof window.Capacitor.isNativePlatform === 'function' &&
+    window.Capacitor.isNativePlatform();
+  // capacitor: protocol = local assets (no server.url); http/https = server.url mode
+  const needsAbsoluteApiBase = isNativePlatform && window.location.protocol === 'capacitor:';
+  const isCapacitor = window.location.protocol === 'capacitor:' || isNativePlatform;
+
+  // #region agent log
+  fetch('http://127.0.0.1:7915/ingest/408ad51e-6533-4ec8-abae-a7aa65053df2',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'7e489d'},body:JSON.stringify({sessionId:'7e489d',location:'index.html:isCapacitor',message:'Capacitor detection v2',data:{isCapacitor,isNativePlatform,needsAbsoluteApiBase,protocol:window.location.protocol,host:window.location.host},timestamp:Date.now(),runId:'post-fix',hypothesisId:'H-C'})}).catch(()=>{});
+  // #endregion
+
+  function getApiBase() {
+    // In server.url mode (http: origin), relative paths already resolve to the PC server
+    if (needsAbsoluteApiBase) {
+      return (localStorage.getItem('vidSenseServerUrl') || '').replace(/\/$/, '');
+    }
+    return '';
+  }
+
+  function isInvalidNativeServerBase(raw) {
+    const u = String(raw || '').trim();
+    if (!u) return true;
+    let parsed;
+    try {
+      parsed = new URL(u);
+    } catch (_) {
+      return true;
+    }
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return true;
+    const h = parsed.hostname.toLowerCase();
+    return h === 'localhost' || h === '127.0.0.1' || h === '0.0.0.0' || h === '[::1]' || h === '::1';
+  }
+
+  function needsNativeServerUrl() {
+    // Only when running from local capacitor: assets (no server.url in config)
+    return needsAbsoluteApiBase && (!getApiBase() || isInvalidNativeServerBase(getApiBase()));
+  }
+
+  function openServerUrlModal(whyText) {
+    const ov = $("#server-url-overlay");
+    const inp = $("#server-url-modal-input");
+    const err = $("#server-url-modal-err");
+    const banner = $("#server-url-banner");
+    if (!ov || !inp) return;
+    if (banner) {
+      if (whyText) { banner.textContent = whyText; banner.classList.remove("hidden"); }
+      else { banner.textContent = ""; banner.classList.add("hidden"); }
+    }
+    inp.value = getApiBase() || '';
+    if (err) { err.textContent = ""; err.classList.add("hidden"); }
+    ov.classList.remove("hidden");
+    ov.setAttribute("aria-hidden", "false");
+    setTimeout(() => inp.focus(), 100);
+    // #region agent log
+    fetch('http://127.0.0.1:7915/ingest/408ad51e-6533-4ec8-abae-a7aa65053df2',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'7e489d'},body:JSON.stringify({sessionId:'7e489d',location:'index.html:openServerUrlModal',message:'Modal opened',data:{whyText:whyText||'',stored:getApiBase(),invalidStored:isInvalidNativeServerBase(getApiBase())},timestamp:Date.now(),runId:'post-fix',hypothesisId:'H-C'})}).catch(()=>{});
+    // #endregion
+  }
+
+  function closeServerUrlModal() {
+    const ov = $("#server-url-overlay");
+    if (!ov) return;
+    ov.classList.add("hidden");
+    ov.setAttribute("aria-hidden", "true");
+  }
+
+  function saveServerUrlFromModal() {
+    const inp = $("#server-url-modal-input");
+    const err = $("#server-url-modal-err");
+    const v = (inp?.value || "").trim().replace(/\/$/, "");
+    if (isInvalidNativeServerBase(v)) {
+      if (err) {
+        err.textContent = "Use your PC’s LAN IP from ipconfig (not 127.0.0.1 or localhost). Example: http://192.168.1.42:8001";
+        err.classList.remove("hidden");
+      }
+      // #region agent log
+      fetch('http://127.0.0.1:7915/ingest/408ad51e-6533-4ec8-abae-a7aa65053df2',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'7e489d'},body:JSON.stringify({sessionId:'7e489d',location:'index.html:saveServerUrlFromModal',message:'Rejected invalid URL',data:{attempt:v.slice(0,80)},timestamp:Date.now(),runId:'post-fix',hypothesisId:'H-C'})}).catch(()=>{});
+      // #endregion
+      return;
+    }
+    localStorage.setItem("vidSenseServerUrl", v);
+    closeServerUrlModal();
+    // #region agent log
+    fetch('http://127.0.0.1:7915/ingest/408ad51e-6533-4ec8-abae-a7aa65053df2',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'7e489d'},body:JSON.stringify({sessionId:'7e489d',location:'index.html:saveServerUrlFromModal',message:'Saved server URL',data:{savedLen:v.length,host:(function(){try{return new URL(v).hostname}catch(_){return ''}})()},timestamp:Date.now(),runId:'post-fix',hypothesisId:'H-C'})}).catch(()=>{});
+    // #endregion
+  }
+
+  function setupServerUrl() {
+    if (!isCapacitor) return;
+    if (needsNativeServerUrl()) {
+      openServerUrlModal('Set your PC’s address below. 127.0.0.1 will not work on this phone.');
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', setupServerUrl);
+
+  $("#server-url-save-btn")?.addEventListener("click", saveServerUrlFromModal);
+  $("#server-url-modal-input")?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); saveServerUrlFromModal(); }
+  });
+function esc(s) {
+    return String(s ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function showPhone(n) {
+    if (document.activeElement && typeof document.activeElement.blur === "function") {
+      document.activeElement.blur();
+    }
+    $$("input").forEach(inp => {
+      if (typeof inp.setSelectionRange === "function") {
+        const end = (inp.value || "").length;
+        try { inp.setSelectionRange(end, end); } catch (_) {}
+      }
+    });
+    phones.forEach((p, i) => p.classList.toggle("active", i === (n - 1)));
+    if (n === 5) {
+      const s5 = $(".s5");
+      if (s5) s5.scrollTop = 0;
+    }
+  }
+
+  function renderList(el, items, bullet = "•", useBadge = false) {
+    if (!el) return;
+    if (!Array.isArray(items) || !items.length) {
+      el.innerHTML = `<div class="ingr-item"><span class="ingr-name">No data available</span></div>`;
+      return;
+    }
+    if (useBadge) {
+      el.innerHTML = items.map(it => {
+        if (it && typeof it === "object") {
+          return `<div class="ingr-item"><span class="ingr-name">${esc(it.name || "Item")}</span><span class="ingr-badge">${esc(it.qty || "-")}</span></div>`;
+        }
+        return `<div class="ingr-item"><span class="ingr-name">${esc(it)}</span><span class="ingr-badge">-</span></div>`;
+      }).join("");
+    } else {
+      el.innerHTML = items.map(it =>
+        `<div class="ingr-item"><span class="ingr-name">${bullet} ${esc(typeof it === "object" ? (it.text || JSON.stringify(it)) : it)}</span></div>`
+      ).join("");
+    }
+  }
+
+  function toArrayFlexible(value) {
+    if (Array.isArray(value)) return value.filter(v => v !== null && v !== undefined && String(v).trim() !== "");
+    if (typeof value === "string") {
+      return value
+        .split(/\r?\n|[•\-]\s+/)
+        .map(s => s.trim())
+        .filter(Boolean);
+    }
+    if (value && typeof value === "object") {
+      // Accept object maps like {"1":"step...", "2":"step..."} or {"salt":"1 tsp"}
+      return Object.values(value).map(v => String(v ?? "").trim()).filter(Boolean);
+    }
+    return [];
+  }
+
+  function stripFences(text) {
+    // Strip ```json ... ``` or ``` ... ``` markdown fences
+    let t = String(text || "").trim();
+    if (t.startsWith("```")) {
+      t = t.replace(/^```(?:json)?\s*/i, "").replace(/\s*```\s*$/, "").trim();
+    }
+    return t;
+  }
+
+  function tryRecoverJsonObjectFromText(text) {
+    if (typeof text !== "string") return null;
+    let t = stripFences(text.trim());
+    if (!t) return null;
+    // If still doesn't start with {, try to find embedded {
+    if (t[0] !== "{") {
+      const idx = t.indexOf("{");
+      if (idx === -1) return null;
+      t = t.slice(idx);
+    }
+    try {
+      const parsed = JSON.parse(t);
+      return parsed && typeof parsed === "object" ? parsed : null;
+    } catch (_) {
+      // Truncated JSON: cut to last "}"
+      const lastBrace = t.lastIndexOf("}");
+      if (lastBrace > 0) {
+        try {
+          const parsed = JSON.parse(t.slice(0, lastBrace + 1));
+          return parsed && typeof parsed === "object" ? parsed : null;
+        } catch (_) {}
+      }
+    }
+    return null;
+  }
+
+  function decodeJsonStringPart(s) {
+    try { return JSON.parse(`"${String(s).replace(/"/g, '\\"')}"`); } catch (_) { return String(s || ""); }
+  }
+
+  function extractStringField(text, key) {
+    const re = new RegExp(`"${key}"\\s*:\\s*"((?:\\\\.|[^"\\\\])*)"`, "s");
+    const m = text.match(re);
+    if (!m) return "";
+    return decodeJsonStringPart(m[1]).trim();
+  }
+
+  function extractArrayRaw(text, key, nextKeys) {
+    const guard = (nextKeys || []).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
+    const re = guard
+      ? new RegExp(`"${key}"\\s*:\\s*\\[(.*?)\\](?=\\s*,\\s*"(?:${guard})"\\s*:|\\s*\\}|\\s*$)`, "s")
+      : new RegExp(`"${key}"\\s*:\\s*\\[(.*?)\\](?=\\s*\\}|\\s*$)`, "s");
+    const m = text.match(re);
+    return m ? m[1] : "";
+  }
+
+  function extractStringArray(text, key, nextKeys) {
+    const raw = extractArrayRaw(text, key, nextKeys);
+    if (!raw) return [];
+    const out = [];
+    const re = /"((?:\\.|[^"\\])*)"/g;
+    let m;
+    while ((m = re.exec(raw)) !== null) {
+      const val = decodeJsonStringPart(m[1]).trim();
+      if (val) out.push(val);
+    }
+    return out;
+  }
+
+  function extractIngredients(text) {
+    const raw = extractArrayRaw(text, "ingredients", ["steps", "tips", "about_points", "about", "amazing_facts", "context_for_bot"]);
+    if (!raw) return [];
+    const out = [];
+    const objRe = /\{[^{}]*\}/g;
+    let m;
+    while ((m = objRe.exec(raw)) !== null) {
+      const chunk = m[0];
+      const name = extractStringField(chunk, "name");
+      const qty = extractStringField(chunk, "qty") || "-";
+      if (name) out.push({ name, qty });
+    }
+    return out;
+  }
+
+  function recoverStructuredFromMessySummary(summaryText) {
+    // Strip markdown fence so regex can find actual values
+    const text = stripFences(String(summaryText || ""));
+    const looksStructured =
+      text.includes(`"ingredients"`) ||
+      text.includes(`"steps"`) ||
+      text.includes(`"tips"`) ||
+      text.includes(`"about_points"`) ||
+      text.includes(`"amazing_facts"`) ||
+      text.includes(`"about"`) ||
+      text.includes(`"video_title"`);
+    if (!looksStructured) return null;
+
+    const recovered = {
+      video_title: extractStringField(text, "video_title") || "Video Summary",
+      summary: extractStringField(text, "summary") || text.slice(0, 450),
+      ingredients: extractIngredients(text),
+      steps: extractStringArray(text, "steps", ["tips", "context_for_bot", "about_points", "about", "amazing_facts"]),
+      tips: extractStringArray(text, "tips", ["context_for_bot", "about_points", "about", "amazing_facts"]),
+      about_points: extractStringArray(text, "about_points", ["about", "amazing_facts", "context_for_bot"]),
+      amazing_facts: extractStringArray(text, "amazing_facts", ["context_for_bot"]),
+      about: extractStringField(text, "about"),
+    };
+
+    const hasUseful =
+      (Array.isArray(recovered.ingredients) && recovered.ingredients.length) ||
+      (Array.isArray(recovered.steps) && recovered.steps.length) ||
+      (Array.isArray(recovered.tips) && recovered.tips.length) ||
+      (Array.isArray(recovered.about_points) && recovered.about_points.length) ||
+      (Array.isArray(recovered.amazing_facts) && recovered.amazing_facts.length) ||
+      !!recovered.about;
+    return hasUseful ? recovered : null;
+  }
+
+  function cleanJsonishText(value) {
+    const s = String(value ?? "").trim();
+    if (!s) return s;
+    // Raw JSON object
+    if (s.startsWith("{") && s.includes(`"video_title"`)) return "";
+    // Markdown-fenced JSON  (```json { ... } ```)
+    if (s.startsWith("```") && s.includes(`"video_title"`)) return "";
+    // Starts with `json {` (fence stripped but keyword left)
+    if (/^json\s*\{/.test(s) && s.includes(`"video_title"`)) return "";
+    return s;
+  }
+
+  function normalizeIncomingResult(data) {
+    if (!data || typeof data !== "object") return data;
+    const summary = typeof data.summary === "string" ? data.summary : "";
+    const embedded = tryRecoverJsonObjectFromText(summary);
+    if (embedded) return { ...data, ...embedded };
+    const messy = recoverStructuredFromMessySummary(summary);
+    const merged = messy ? { ...data, ...messy } : { ...data };
+
+    // If a backend fallback leaves raw JSON text in summary/about, clear it once
+    // we have structured fields for the cards.
+    if (Array.isArray(merged.about_points) && merged.about_points.length) {
+      merged.summary = cleanJsonishText(merged.summary) || "Summary available below.";
+      merged.about = cleanJsonishText(merged.about);
+    }
+    if (Array.isArray(merged.amazing_facts) && merged.amazing_facts.length) {
+      merged.summary = cleanJsonishText(merged.summary) || merged.summary;
+    }
+    if (Array.isArray(merged.ingredients) && merged.ingredients.length) {
+      merged.summary = cleanJsonishText(merged.summary) || merged.summary;
+    }
+    return merged;
+  }
+
+  function populateResult(data) {
+    data = normalizeIncomingResult(data);
+    $("#video-title-text").textContent = data.video_title || "Video summary";
+    $("#summary-content").textContent = data.summary || "No summary available.";
+
+    const isCooking = String(selectedCategory || "").toLowerCase().includes("cook");
+    $("#cooking-cards").classList.toggle("hidden", !isCooking);
+    $("#non-cooking-cards").classList.toggle("hidden", isCooking);
+
+    if (isCooking) {
+      const ingredients = toArrayFlexible(data.ingredients);
+      const steps = toArrayFlexible(data.steps);
+      const tips = toArrayFlexible(data.tips);
+
+      renderList($("#ingredients-content"), ingredients, "•", true);
+      renderList($("#steps-content"), steps, "•", false);
+      renderList($("#tips-content"), tips, "•", false);
+    } else {
+      const aboutPoints = Array.isArray(data.about_points) && data.about_points.length
+        ? data.about_points
+        : (data.about ? data.about.split(/(?<=[.!?])\s+/).filter(Boolean).slice(0, 6) : []);
+      const facts = Array.isArray(data.amazing_facts) ? data.amazing_facts.filter(Boolean) : [];
+      const isJsonFrag = v => {
+        const t = String(v).trim();
+        return t.startsWith("```") || t.startsWith("{") || t.endsWith("[") || t.endsWith(",")
+          || (t.startsWith('"') && t.includes('":'));
+      };
+      renderList($("#about-content"), aboutPoints.filter(v => !isJsonFrag(v)), "•", false);
+      renderList($("#facts-content"), facts.filter(v => !isJsonFrag(v)), "⚡", false);
+    }
+  }
+
+  async function startAnalyze() {
+    if (location.protocol === "file:") {
+      alert("Please open the app through the server URL, not as a local file. Use: http://127.0.0.1:8001/");
+      return;
+    }
+    if (needsNativeServerUrl()) {
+      openServerUrlModal("Set your PC’s address first (use ipconfig on your computer).");
+      return;
+    }
+    const url = ($("#video-url-input")?.value || "").trim();
+    if (!url || (!url.includes("youtube.com") && !url.includes("youtu.be"))) {
+      alert("Please paste a valid YouTube link.");
+      return;
+    }
+    if (!selectedCategory) {
+      alert("Please select a video category.");
+      return;
+    }
+    if (!selectedLanguage) {
+      alert("Please select a language.");
+      return;
+    }
+
+    showPhone(4);
+    clearTimeout(processingTimer);
+    processingTimer = null;
+    currentAbort = new AbortController();
+    // Local models can be slower on first run/model load.
+    const timeout = setTimeout(() => currentAbort.abort(), 420000);
+
+    try {
+      // Quick connectivity check to avoid generic "Failed to fetch" errors.
+      // #region agent log
+      fetch('http://127.0.0.1:7915/ingest/408ad51e-6533-4ec8-abae-a7aa65053df2',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'7e489d'},body:JSON.stringify({sessionId:'7e489d',location:'index.html:startAnalyze:healthCheck',message:'About to fetch health',data:{apiBase:getApiBase(),isCapacitor,storedUrl:localStorage.getItem('vidSenseServerUrl')},timestamp:Date.now(),hypothesisId:'H-A,H-C'})}).catch(()=>{});
+      // #endregion
+      const health = await fetch(getApiBase() + "/health", { method: "GET" });
+      // #region agent log
+      fetch('http://127.0.0.1:7915/ingest/408ad51e-6533-4ec8-abae-a7aa65053df2',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'7e489d'},body:JSON.stringify({sessionId:'7e489d',location:'index.html:startAnalyze:healthResult',message:'Health check result',data:{ok:health.ok,status:health.status,apiBase:getApiBase()},timestamp:Date.now(),hypothesisId:'H-C'})}).catch(()=>{});
+      // #endregion
+      if (!health.ok) {
+        throw new Error("Backend is not reachable. Ensure server is running on port 8001.");
+      }
+      const res = await fetch(getApiBase() + "/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          url,
+          category: selectedCategory,
+          language: selectedLanguage
+        }),
+        signal: currentAbort.signal
+      });
+      clearTimeout(timeout);
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.detail || `Server error ${res.status}`);
+      }
+      const data = await res.json();
+      populateResult(data);
+      collapseAllResultCards();
+      showPhone(5);
+    } catch (e) {
+      clearTimeout(timeout);
+      const msg = (e && e.message) ? String(e.message) : "";
+      if (e.name === "AbortError") {
+        alert("Request timed out. Please try again.");
+      } else if (msg.toLowerCase().includes("failed to fetch")) {
+        // #region agent log
+        fetch('http://127.0.0.1:7915/ingest/408ad51e-6533-4ec8-abae-a7aa65053df2',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'7e489d'},body:JSON.stringify({sessionId:'7e489d',location:'index.html:startAnalyze:fetchFail',message:'Failed to fetch error path',data:{isCapacitor,apiBase:getApiBase(),storedUrl:localStorage.getItem('vidSenseServerUrl'),errMsg:msg},timestamp:Date.now(),hypothesisId:'H-B,H-C'})}).catch(()=>{});
+        // #endregion
+        if (needsAbsoluteApiBase) {
+          openServerUrlModal(`Could not reach ${getApiBase() || "server"}. Check Wi-Fi and that python main.py is running on your PC.`);
+        } else if (isCapacitor) {
+          alert("Could not reach server.\n\n1. Make sure python main.py is running on your PC.\n2. Phone and PC must be on the same Wi-Fi.\n3. Check the IP in capacitor.config.json is correct.");
+        } else {
+          alert("Unable to fetch from backend. Ensure server is running on port 8001.");
+        }
+      } else {
+        alert(msg || "Analyze failed");
+      }
+      showPhone(2);
+    }
+  }
+
+  // Generate stars
+  const starsEl = $("#stars");
+  if (starsEl) {
+    for (let i = 0; i < 40; i++) {
+      const s = document.createElement("div");
+      s.className = "star";
+      const size = Math.random() * 2.5 + 1;
+      s.style.cssText = `
+        width:${size}px; height:${size}px;
+        top:${Math.random()*100}%;
+        left:${Math.random()*100}%;
+        animation-delay:${Math.random()*4}s;
+        animation-duration:${2.5+Math.random()*3}s;
+      `;
+      starsEl.appendChild(s);
+    }
+  }
+
+  // Category selection
+  $$(".cat-card").forEach(card => {
+    card.addEventListener("click", () => {
+      $$(".cat-card").forEach(c => {
+        c.classList.remove("selected");
+        const chk = c.querySelector(".cat-check");
+        if (chk) chk.remove();
+      });
+      card.classList.add("selected");
+      selectedCategory = card.getAttribute("data-cat")
+        || card.querySelector(".cat-name")?.textContent?.trim().split(" ")[0]
+        || null;
+      const chk = document.createElement("div");
+      chk.className = "cat-check";
+      chk.innerHTML = `<svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+      card.appendChild(chk);
+    });
+  });
+
+  // Language selection (no default selection)
+  $$(".lang-item").forEach(item => {
+    item.classList.remove("active");
+    item.addEventListener("click", () => {
+      $$(".lang-item").forEach(i => i.classList.remove("active"));
+      item.classList.add("active");
+      selectedLanguage = item.getAttribute("data-lang") || item.querySelector(".lang-name")?.textContent?.trim() || "";
+    });
+  });
+
+  // Processing step animation
+  const steps = $$(".proc-step");
+  let currentStep = 1;
+  setInterval(() => {
+    steps.forEach(s => s.classList.remove("active"));
+    if (steps.length) {
+      steps[currentStep].classList.add("active");
+      currentStep = (currentStep + 1) % steps.length;
+    }
+  }, 1800);
+
+  // PWA: installable on phone when opened via http://YOUR_PC_IP:8001/
+  if ("serviceWorker" in navigator && location.protocol !== "file:") {
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  }
+
+  // App flow
+  showPhone(1);
+
+  const storedName = localStorage.getItem("vidSenseName");
+  if (storedName) {
+    $("#name-input").value = storedName;
+    $("#greet-name").textContent = storedName;
+  }
+
+  $("#start-btn")?.addEventListener("click", () => {
+    const name = ($("#name-input")?.value || "").trim() || "Friend";
+    localStorage.setItem("vidSenseName", name);
+    $("#greet-name").textContent = name;
+    showPhone(2);
+  });
+
+  /* Paste button — reads from clipboard and fills URL input */
+  $("#paste-btn")?.addEventListener("click", async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      const inp = $("#video-url-input");
+      if (inp) {
+        inp.value = text.trim();
+        inp.focus();
+        inp.dispatchEvent(new Event("input"));
+      }
+    } catch (_) {
+      /* Clipboard access denied — focus input so user can paste manually */
+      $("#video-url-input")?.focus();
+    }
+  });
+
+  /* Dismiss keyboard and clear focus when URL input loses focus on mobile */
+  $("#video-url-input")?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === "Go") {
+      e.preventDefault();
+      e.target.blur();
+    }
+  });
+
+  /* Long-press logo to change server URL (Capacitor only) */
+  if (isCapacitor) {
+    let logoTimer = null;
+    const logoEl = $(".logo-mark");
+    if (logoEl) {
+      logoEl.addEventListener("touchstart", () => {
+        logoTimer = setTimeout(() => {
+          openServerUrlModal("Change your PC server address.");
+        }, 1000);
+      });
+      logoEl.addEventListener("touchend", () => clearTimeout(logoTimer));
+      logoEl.addEventListener("touchmove", () => clearTimeout(logoTimer));
+    }
+  }
+
+  $("#analyze-btn")?.addEventListener("click", () => {
+    const url = ($("#video-url-input")?.value || "").trim();
+    if (!url || (!url.includes("youtube.com") && !url.includes("youtu.be"))) {
+      alert("Please paste a valid YouTube link.");
+      return;
+    }
+    if (!selectedCategory) {
+      const selectedCard = phones[1]?.querySelector(".cat-card.selected");
+      if (selectedCard) {
+        selectedCategory = selectedCard.getAttribute("data-cat")
+          || selectedCard.querySelector(".cat-name")?.textContent?.trim().split(" ")[0]
+          || null;
+      }
+    }
+    if (!selectedCategory) {
+      alert("Please select a video category.");
+      return;
+    }
+    showPhone(3);
+  });
+
+  const s3Back = phones[2]?.querySelector(".back-btn");
+  s3Back?.addEventListener("click", () => showPhone(2));
+  $("#continue-btn")?.addEventListener("click", startAnalyze);
+
+  phones[3]?.querySelector(".cancel-btn")?.addEventListener("click", () => {
+    if (currentAbort) currentAbort.abort();
+    showPhone(2);
+  });
+
+  phones[4]?.querySelector(".back-btn")?.addEventListener("click", () => showPhone(3));
+  phones[4]?.querySelector(".home-icon")?.addEventListener("click", () => showPhone(2));
+
+  // Result card collapse/expand
+  $$(".result-card .card-header").forEach(header => {
+    header.addEventListener("click", () => {
+      const body = header.nextElementSibling;
+      const chev = header.querySelector(".card-chevron");
+      if (!body) return;
+      const isClosed = body.style.display === "none";
+      body.style.display = isClosed ? "" : "none";
+      if (chev) chev.textContent = isClosed ? "▲" : "▼";
+    });
+  });
+
+  // Output page starts collapsed; user opens sections manually.
+  function collapseAllResultCards() {
+    $$(".result-card .card-body").forEach(body => { body.style.display = "none"; });
+    $$(".result-card .card-chevron").forEach(ch => { ch.textContent = "▼"; });
+  }
+  collapseAllResultCards();
+</script>
+</body>
+</html>
